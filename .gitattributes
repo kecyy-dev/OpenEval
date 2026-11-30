@@ -1,0 +1,9 @@
+# Windows 批处理必须使用 CRLF，否则 cmd.exe 解析错乱
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell 脚本必须使用 LF
+*.sh text eol=lf
+
+# 默认按文本处理，检出时不做行尾转换以外的改动
+* text=auto

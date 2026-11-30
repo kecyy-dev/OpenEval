@@ -1,0 +1,4 @@
+# Linux vLLM 可选依赖
+# 仅在 Linux/WSL2 环境中安装，不要在原生 Windows 执行。
+vllm
+xformers

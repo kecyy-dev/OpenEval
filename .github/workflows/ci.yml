@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: ${{ matrix.os }} · Python 3.12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    env:
+      PYTHONUTF8: "1"
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.11.25"
+      - name: Install Python and workspace dependencies
+        run: |
+          uv python install
+          uv lock --check
+          uv sync --frozen --all-packages
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/webui/frontend/package-lock.json
+      - name: Build frontend
+        working-directory: apps/webui/frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Lint Python
+        run: uv run --no-sync ruff check .
+      - name: Check CLI entry points
+        run: |
+          uv run --no-sync openeval --help
+          uv run --no-sync openeval-cli --help
+      - name: Run tests
+        run: uv run --no-sync pytest
+

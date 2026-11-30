@@ -1,0 +1,56 @@
+[project]
+name = "openeval"
+version = "0.1.0"
+description = "Open-source LLM evaluation platform"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sentencepiece>=0.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.uv]
+# Security floors for shared HTTP/download dependencies; preserve existing major versions.
+constraint-dependencies = [
+    "certifi>=2026.10.19",
+    "urllib3>=2.8.0,<3",
+    "anyio>=4.14.2,<5",
+    "aiohttp>=3.14.4,<4",
+    "multidict>=6.9.1,<7",
+]
+
+[tool.uv.workspace]
+members = [
+    "apps/*",
+    "libs/*",
+    "daemon",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+# reference/ 是只读的第三方参考实现（MapFinBen 等），不参与本仓库的代码检查。
+# artifacts/ 是各轮验收的现场证据快照（含临时 fixture 脚本），保留原样、不按源码规范检查。
+exclude = ["reference", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]

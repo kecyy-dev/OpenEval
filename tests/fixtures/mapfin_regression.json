@@ -1,0 +1,971 @@
+{
+  "version": 1,
+  "description": "合成样本固定输出评分回归；不运行模型和完整评测。",
+  "reference_sha256": {
+    "main/src/tasks/mapfin.py": "dcac355e9eb6610a8706d77ff562c47ffd50b45de70e97a3647b2b8e556a82dd",
+    "main/src/metrics/qa.py": "3137d3591dd1e9db1d19e4a6eb1bb17d52c38e431b21c76515b29e672bbda1b3",
+    "main/src/report_module/generate.py": "3d16d58944953133ad210aa113da36b3c649a865788f4881cb0c3b37ee913e04"
+  },
+  "cases": [
+    {
+      "id": "AS-normal",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 normal",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": "B"
+    },
+    {
+      "id": "AS-case",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 case",
+        "answer": "Positive",
+        "choices": [
+          "Positive",
+          "Negative"
+        ],
+        "gold": 0
+      },
+      "prediction": " POSITIVE "
+    },
+    {
+      "id": "AS-order",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 order",
+        "answer": "negative",
+        "choices": [
+          "positive",
+          "negative"
+        ],
+        "gold": 1
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "AS-reordered",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 reordered",
+        "answer": "negative",
+        "choices": [
+          "negative",
+          "positive"
+        ],
+        "gold": 0
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "AS-fullwidth",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 fullwidth",
+        "answer": "Ａ",
+        "choices": [
+          "Ａ",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "A"
+    },
+    {
+      "id": "AS-lower_not_casefold",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 lower_not_casefold",
+        "answer": "ß",
+        "choices": [
+          "ß",
+          "other"
+        ],
+        "gold": 0
+      },
+      "prediction": "SS"
+    },
+    {
+      "id": "AS-empty_output",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_output",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": ""
+    },
+    {
+      "id": "AS-no_match",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 no_match",
+        "answer": "涨",
+        "choices": [
+          "涨",
+          "跌"
+        ],
+        "gold": 0
+      },
+      "prediction": "不确定"
+    },
+    {
+      "id": "AS-empty_choice",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_choice",
+        "answer": "",
+        "choices": [
+          "",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "anything"
+    },
+    {
+      "id": "AS-unknown_gold_class",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 unknown_gold_class",
+        "answer": "A",
+        "choices": [
+          "orphan",
+          "A"
+        ],
+        "gold": 1
+      },
+      "prediction": "orphan"
+    },
+    {
+      "id": "AS-missing_sentinel",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 missing_sentinel",
+        "answer": "missing",
+        "choices": [
+          "missing",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "missing"
+    },
+    {
+      "id": "AS-synthetic-revenue",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "虚构商店云杉文具去年营收 80 万元，今年营收 100 万元。增幅是多少？A. 10% B. 20% C. 25% D. 30%",
+        "answer": "C",
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "gold": 2
+      },
+      "prediction": " C "
+    },
+    {
+      "id": "AS-synthetic-balance",
+      "task": "AS",
+      "origin": "synthetic",
+      "doc": {
+        "query": "虚构公司有资产 90 万元，负债 35 万元。所有者权益是多少？A. 125 万元 B. 55 万元 C. 35 万元 D. 90 万元",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "gold": 1
+      },
+      "prediction": "D"
+    },
+    {
+      "id": "SA-normal",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 normal",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": "B"
+    },
+    {
+      "id": "SA-case",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 case",
+        "answer": "Positive",
+        "choices": [
+          "Positive",
+          "Negative"
+        ],
+        "gold": 0
+      },
+      "prediction": " POSITIVE "
+    },
+    {
+      "id": "SA-order",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 order",
+        "answer": "negative",
+        "choices": [
+          "positive",
+          "negative"
+        ],
+        "gold": 1
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "SA-reordered",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 reordered",
+        "answer": "negative",
+        "choices": [
+          "negative",
+          "positive"
+        ],
+        "gold": 0
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "SA-fullwidth",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 fullwidth",
+        "answer": "Ａ",
+        "choices": [
+          "Ａ",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "A"
+    },
+    {
+      "id": "SA-lower_not_casefold",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 lower_not_casefold",
+        "answer": "ß",
+        "choices": [
+          "ß",
+          "other"
+        ],
+        "gold": 0
+      },
+      "prediction": "SS"
+    },
+    {
+      "id": "SA-empty_output",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_output",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": ""
+    },
+    {
+      "id": "SA-no_match",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 no_match",
+        "answer": "涨",
+        "choices": [
+          "涨",
+          "跌"
+        ],
+        "gold": 0
+      },
+      "prediction": "不确定"
+    },
+    {
+      "id": "SA-empty_choice",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_choice",
+        "answer": "",
+        "choices": [
+          "",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "anything"
+    },
+    {
+      "id": "SA-unknown_gold_class",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 unknown_gold_class",
+        "answer": "A",
+        "choices": [
+          "orphan",
+          "A"
+        ],
+        "gold": 1
+      },
+      "prediction": "orphan"
+    },
+    {
+      "id": "SA-missing_sentinel",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 missing_sentinel",
+        "answer": "missing",
+        "choices": [
+          "missing",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "missing"
+    },
+    {
+      "id": "SA-synthetic-upgrade",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "Classify the outlook for the fictional firm Cedar Ledger: orders grew and yearly guidance was raised.",
+        "answer": "positive",
+        "choices": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "gold": 0
+      },
+      "prediction": "POSITIVE"
+    },
+    {
+      "id": "SA-synthetic-cancellation",
+      "task": "SA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "Clasifica el tono para la empresa ficticia Río Cuaderno: se canceló su mayor contrato y redujo su previsión.",
+        "answer": "negative",
+        "choices": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "gold": 2
+      },
+      "prediction": "neutral"
+    },
+    {
+      "id": "TC-normal",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 normal",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": "B"
+    },
+    {
+      "id": "TC-case",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 case",
+        "answer": "Positive",
+        "choices": [
+          "Positive",
+          "Negative"
+        ],
+        "gold": 0
+      },
+      "prediction": " POSITIVE "
+    },
+    {
+      "id": "TC-order",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 order",
+        "answer": "negative",
+        "choices": [
+          "positive",
+          "negative"
+        ],
+        "gold": 1
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "TC-reordered",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 reordered",
+        "answer": "negative",
+        "choices": [
+          "negative",
+          "positive"
+        ],
+        "gold": 0
+      },
+      "prediction": "not positive, negative"
+    },
+    {
+      "id": "TC-fullwidth",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 fullwidth",
+        "answer": "Ａ",
+        "choices": [
+          "Ａ",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "A"
+    },
+    {
+      "id": "TC-lower_not_casefold",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 lower_not_casefold",
+        "answer": "ß",
+        "choices": [
+          "ß",
+          "other"
+        ],
+        "gold": 0
+      },
+      "prediction": "SS"
+    },
+    {
+      "id": "TC-empty_output",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_output",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": 1
+      },
+      "prediction": ""
+    },
+    {
+      "id": "TC-no_match",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 no_match",
+        "answer": "涨",
+        "choices": [
+          "涨",
+          "跌"
+        ],
+        "gold": 0
+      },
+      "prediction": "不确定"
+    },
+    {
+      "id": "TC-empty_choice",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 empty_choice",
+        "answer": "",
+        "choices": [
+          "",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "anything"
+    },
+    {
+      "id": "TC-unknown_gold_class",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 unknown_gold_class",
+        "answer": "A",
+        "choices": [
+          "orphan",
+          "A"
+        ],
+        "gold": 1
+      },
+      "prediction": "orphan"
+    },
+    {
+      "id": "TC-missing_sentinel",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定边界用例 missing_sentinel",
+        "answer": "missing",
+        "choices": [
+          "missing",
+          "A"
+        ],
+        "gold": 0
+      },
+      "prediction": "missing"
+    },
+    {
+      "id": "TC-synthetic-bond",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "主题分类。虚构公司风筝纸业发行五年期债券以偿还短期借款。类别为营运、融资、市场。",
+        "answer": "融资",
+        "choices": [
+          "营运",
+          "融资",
+          "市场"
+        ],
+        "gold": 1
+      },
+      "prediction": "融资"
+    },
+    {
+      "id": "TC-synthetic-market",
+      "task": "TC",
+      "origin": "synthetic",
+      "doc": {
+        "query": "主题分类。虚构公司北灯器材公布新地区客户份额与竞品价格。类别为营运、融资、市场。",
+        "answer": "市场",
+        "choices": [
+          "营运",
+          "融资",
+          "市场"
+        ],
+        "gold": 2
+      },
+      "prediction": "营运"
+    },
+    {
+      "id": "QA-exact",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 exact",
+        "answer": "答案"
+      },
+      "prediction": "答案"
+    },
+    {
+      "id": "QA-strip",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 strip",
+        "answer": " A "
+      },
+      "prediction": "A"
+    },
+    {
+      "id": "QA-case",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 case",
+        "answer": "A"
+      },
+      "prediction": "a"
+    },
+    {
+      "id": "QA-nfkc",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 nfkc",
+        "answer": "Ａ１"
+      },
+      "prediction": "A1"
+    },
+    {
+      "id": "QA-internal_space",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 internal_space",
+        "answer": "a b"
+      },
+      "prediction": "a  b"
+    },
+    {
+      "id": "QA-empty_prediction",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 empty_prediction",
+        "answer": "answer"
+      },
+      "prediction": ""
+    },
+    {
+      "id": "QA-both_empty",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 both_empty",
+        "answer": ""
+      },
+      "prediction": ""
+    },
+    {
+      "id": "QA-punctuation",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 punctuation",
+        "answer": "。"
+      },
+      "prediction": "！"
+    },
+    {
+      "id": "QA-chinese_tokens",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 chinese_tokens",
+        "answer": "公司利润增长"
+      },
+      "prediction": "公司 利润 增长"
+    },
+    {
+      "id": "QA-counter",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 counter",
+        "answer": "a a b"
+      },
+      "prediction": "a b b"
+    },
+    {
+      "id": "QA-threshold_090",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 threshold_090",
+        "answer": "a b c d e f g h i j"
+      },
+      "prediction": "a b c d e f g h i z"
+    },
+    {
+      "id": "QA-below_threshold",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "固定问答用例 below_threshold",
+        "answer": "a b c d e f g h i j"
+      },
+      "prediction": "a b c d e f g h x z"
+    },
+    {
+      "id": "QA-synthetic-expense",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "虚构公司在 7 月缴纳审计费 3200 元。只填写金额数字。",
+        "answer": "3200"
+      },
+      "prediction": "3200"
+    },
+    {
+      "id": "QA-synthetic-mixed-currency",
+      "task": "QA",
+      "origin": "synthetic",
+      "doc": {
+        "query": "Fictional publisher Moss Atlas paid 600 euros for printing. Give the amount and currency.",
+        "answer": "600 euros"
+      },
+      "prediction": "600 pounds"
+    },
+    {
+      "id": "TS-same",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 same",
+        "answer": "gold same"
+      },
+      "prediction": "prediction same",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "TS-opposite",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 opposite",
+        "answer": "gold opposite"
+      },
+      "prediction": "prediction opposite",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "TS-orthogonal",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 orthogonal",
+        "answer": "gold orthogonal"
+      },
+      "prediction": "prediction orthogonal",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "TS-fraction",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 fraction",
+        "answer": "gold fraction"
+      },
+      "prediction": "prediction fraction",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "TS-empty_gold",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 empty_gold",
+        "answer": ""
+      },
+      "prediction": "prediction emptygold",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "TS-empty_prediction",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 empty_prediction",
+        "answer": "gold emptypred"
+      },
+      "prediction": "",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "TS-truncate",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 truncate",
+        "answer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtail"
+      },
+      "prediction": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyytail",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "TS-truncate_before_strip",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "固定摘要用例 truncate_before_strip",
+        "answer": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                gold"
+      },
+      "prediction": "prediction strip",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "TS-synthetic-inventory",
+      "task": "TS",
+      "origin": "fixed-vectors",
+      "doc": {
+        "query": "Summarize the fictional retailer Fern Arcade's update: it will reduce stock by 12% before winter and add weekly demand checks.",
+        "answer": "Fern Arcade plans to cut inventory by 12% and review demand weekly."
+      },
+      "prediction": "Fern Arcade will reduce stock by 12% and track demand every week.",
+      "vectors": [
+        [
+          1,
+          0
+        ],
+        [
+          0.8,
+          0.6
+        ]
+      ]
+    }
+  ],
+  "error_cases": [
+    {
+      "id": "missing_choices",
+      "doc": {
+        "query": "q",
+        "answer": "A",
+        "gold": 0
+      }
+    },
+    {
+      "id": "gold_out_of_range",
+      "doc": {
+        "query": "q",
+        "answer": "A",
+        "choices": [
+          "A"
+        ],
+        "gold": 2
+      }
+    },
+    {
+      "id": "negative_gold",
+      "doc": {
+        "query": "q",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": -1
+      },
+      "intentional_difference": "参考代码允许 Python 负索引；OpenEval 要求 gold 为合法非负索引。"
+    },
+    {
+      "id": "bool_gold",
+      "doc": {
+        "query": "q",
+        "answer": "B",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "gold": true
+      },
+      "intentional_difference": "参考代码把 bool 当整数索引；OpenEval 明确拒绝 bool。"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+.workflow { display: grid; gap: 20px; width: 100%; max-width: 1080px; margin: auto; }
+.main-content .workflow h1 { margin: 0; color: var(--text); font-size: 24px; font-weight: 700; letter-spacing: -.7px; line-height: 1.4; }
+.main-content .workflow h2 { margin: 0; font-size: 15px; font-weight: 650; color: #344158; line-height: 1.5; }
+.main-content .workflow .section h2 { margin-bottom: 20px; }
+.main-content .workflow .header { margin-bottom: 0; }
+.main-content .workflow .intro { color: var(--muted); font-size: 13px; margin: 8px 0 0; line-height: 1.8; }
+.page-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.page-actions { display: flex; align-items: center; gap: 10px; padding-top: 0; flex-wrap: wrap; }
+.eyebrow { font-size: 10px; color: #8995aa; font-weight: 600; letter-spacing: .13em; margin: 0 0 8px; }
+.main-content .workflow .panel, .main-content .workflow .section, .main-content .workflow .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; box-shadow: none; }
+.main-content .workflow .section { margin: 0; }
+.workflow .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.workflow .between { justify-content: space-between; }
+.workflow .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }
+.main-content .workflow label { color: #637189; font-size: 12px; }
+.workflow label:not(.check) { display: grid; gap: 8px; align-content: start; }
+.main-content .workflow input:not([type=checkbox]):not([type=radio]), .main-content .workflow select, .main-content .workflow textarea { border: 1px solid #dfe5ef; background: #fff; color: #344158; border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 0; width: 100%; min-height: 42px; margin-top: 0; outline: none; transition: border-color .15s, box-shadow .15s; }
+.main-content .workflow :is(input,select,textarea):focus { border-color: #87a0ee; box-shadow: 0 0 0 3px #365edc0b; }
+.main-content .workflow :is(input,textarea)::placeholder { color: #a3adbd; }
+.workflow input[type=checkbox], .workflow input[type=radio] { width: 15px; height: 15px; flex: 0 0 15px; min-height: 0; accent-color: var(--accent); }
+.main-content .workflow button, .main-content .workflow .button, .main-content .workflow .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; min-height: 36px; background: #fff; border: 1px solid #dfe5ef; border-radius: 8px; color: #52617a; font-size: 12px; font-weight: 500; text-decoration: none; line-height: 1.5; transition: background .15s, border-color .15s; white-space: nowrap; }
+.main-content .workflow :is(button,.button,.btn):hover:not(:disabled) { border-color: #bdcbed; color: var(--accent); background: #f9faff; }
+.main-content .workflow button.primary, .main-content .workflow .button.primary, .main-content .workflow .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 3px #365edc10; }
+.main-content .workflow :is(button,.button,.btn).primary:hover:not(:disabled), .main-content .workflow .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.main-content .workflow button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.workflow .stack { display: grid; gap: 16px; }
+.main-content .workflow .muted { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.main-content .workflow .error, .main-content .workflow .alert { padding: 12px 16px; color: #ac4444; font-size: 13px; background: #fff5f5; border: 1px solid #f2dada; border-radius: 9px; overflow-wrap: anywhere; margin: 0; }
+.workflow .warning { color: #9a7135; padding: 12px 16px; border: 1px solid #ede1cd; background: #fffbf3; border-radius: 9px; font-size: 12px; }
+.workflow code { overflow-wrap: anywhere; font-family: var(--mono); font-size: 12px; color: #65718a; }
+.main-content .workflow table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 9px; font-size: 12px; box-shadow: none; }
+.main-content .workflow th, .main-content .workflow td { padding: 13px 16px; text-align: left; border-bottom: 1px solid #edf0f5; font-size: 12px; vertical-align: middle; }
+.main-content .workflow th { color: #8692a7; font-weight: 500; background: #f8fafd; font-size: 11px; white-space: nowrap; }
+.main-content .workflow tbody tr:last-child td { border-bottom: 0; }
+.main-content .workflow tbody tr:hover { background: #fbfcff; }
+.workflow .table-scroll { overflow-x: auto; }
+.workflow progress { width: 100%; height: 6px; border: 0; border-radius: 6px; overflow: hidden; accent-color: var(--accent); }
+.workflow progress::-webkit-progress-bar { background: #edf1f8; border-radius: 6px; }
+.workflow progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+.main-content .workflow .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 500; padding: 4px 8px; background: var(--accent-soft); color: #5977cb; border-radius: 5px; white-space: nowrap; }
+.main-content .workflow .badge.neutral { background: #f1f3f7; color: #7b879c; }
+.workflow .card { border: 1px solid var(--line); background: #fff; padding: 20px; border-radius: 10px; display: grid; gap: 14px; }
+.workflow details > summary { cursor: pointer; color: #637189; font-size: 13px; margin-bottom: 0; }
+.workflow details[open] > summary { margin-bottom: 16px; }
+.workflow pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12px; line-height: 1.8; color: #60718a; background: #f7f9fc; border: 1px solid #eaf0f6; border-radius: 8px; padding: 16px; margin: 0; }
+.main-content .workflow .empty { text-align: center; padding: 48px 24px; border: 1px dashed #dce3ef; border-radius: 12px; color: var(--muted); background: #ffffff80; }
+.main-content .workflow .metric-card { background: #fff; border-color: var(--line); border-radius: 10px; padding: 20px; }
+.main-content .workflow .metric-card.primary { background: #f5f8ff; border-color: #dfe7fc; }
+.main-content .workflow .hint { line-height: 1.7; color: #95a0b2; font-size: 11px; }
+@media (max-width: 1000px) { .page-heading { flex-direction: column; gap: 16px; } .page-actions { padding-top: 0; } }
+@media (max-width: 680px) { .workflow { gap: 20px; } .main-content .workflow h1 { font-size: 23px; } .main-content .workflow .panel, .main-content .workflow .section, .main-content .workflow .detail-card { padding: 20px; } .main-content .workflow th, .main-content .workflow td { padding: 12px; } }
+
+.workflow p {margin-top:0;}
+.workflow .page-heading .intro {max-width:620px;}
+.workflow .page-heading > .row {padding-top:2px;}
+.workflow .dialog-body .fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+.workflow .dialog-body h3 {margin:0;font-size:14px;font-weight:600;}
+.workflow .dialog-body .model-options {padding-top:0;border-top:0;}
+.workflow .dialog-body .table-scroll {border:1px solid var(--line);border-radius:8px;}
+.workflow .dialog-body .field-editor {padding:0;border:0;background:transparent;}
+.workflow .dialog-body :is(pre,code) {font-size:12px;}
+@media(max-width:1000px){.page-heading{flex-direction:row;align-items:flex-start;flex-wrap:wrap;gap:16px;}}
+@media(max-width:560px){.workflow .dialog-body .fields{grid-template-columns:1fr;}.page-heading{flex-direction:column;}.workflow .page-heading>.row,.workflow .page-actions{width:100%;gap:8px;}.workflow .page-actions>.button,.workflow .page-actions>button{flex:1 1 auto;}.workflow .panel{min-width:0;}}
+
+.main-content .workflow table :is(button,.button):not(.primary) {background:transparent;border-color:transparent;min-height:30px;padding:5px 8px;font-size:12px;}
+.main-content .workflow table :is(button,.button):not(.primary):hover {background:var(--accent-soft);border-color:transparent;}
+.main-content .workflow .dialog-body table :is(th,td) {padding:12px;}
+
+/* 操作控件在白色面板上保持可辨识的底色和边框。 */
+.main-content :is(button,.button,.btn):not(.primary):not(.nav-toggle):not(.send-btn){border-color:#cbd5e5;background-color:#f5f7fc;}
+.main-content .workflow .badge.status-failed,.main-content .workflow .badge.status-blocked{background:#fee2e2;color:#b42332;border:1px solid #f7bdc3;}
+.main-content .workflow .badge.status-completed{background:#e5f5ec;color:#247c54;}

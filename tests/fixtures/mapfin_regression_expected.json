@@ -1,0 +1,415 @@
+{
+  "fixture_sha256": "1778c0b31567550f651015dafb9347ec049ec4d7ded36a08c1ce6e8b81503573",
+  "reference": {
+    "rows": {
+      "AS-normal": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "b",
+        "gold": "b"
+      },
+      "AS-case": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "positive"
+      },
+      "AS-order": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "negative"
+      },
+      "AS-reordered": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "negative",
+        "gold": "negative"
+      },
+      "AS-fullwidth": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "a",
+        "gold": "ａ"
+      },
+      "AS-lower_not_casefold": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "ß"
+      },
+      "AS-empty_output": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "b"
+      },
+      "AS-no_match": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "涨"
+      },
+      "AS-empty_choice": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "",
+        "gold": ""
+      },
+      "AS-unknown_gold_class": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "orphan",
+        "gold": "a"
+      },
+      "AS-missing_sentinel": {
+        "acc": 1.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "missing"
+      },
+      "AS-synthetic-revenue": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "c",
+        "gold": "c"
+      },
+      "AS-synthetic-balance": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "d",
+        "gold": "b"
+      },
+      "SA-normal": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "b",
+        "gold": "b"
+      },
+      "SA-case": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "positive"
+      },
+      "SA-order": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "negative"
+      },
+      "SA-reordered": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "negative",
+        "gold": "negative"
+      },
+      "SA-fullwidth": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "a",
+        "gold": "ａ"
+      },
+      "SA-lower_not_casefold": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "ß"
+      },
+      "SA-empty_output": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "b"
+      },
+      "SA-no_match": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "涨"
+      },
+      "SA-empty_choice": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "",
+        "gold": ""
+      },
+      "SA-unknown_gold_class": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "orphan",
+        "gold": "a"
+      },
+      "SA-missing_sentinel": {
+        "acc": 1.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "missing"
+      },
+      "SA-synthetic-upgrade": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "positive"
+      },
+      "SA-synthetic-cancellation": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "neutral",
+        "gold": "negative"
+      },
+      "TC-normal": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "b",
+        "gold": "b"
+      },
+      "TC-case": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "positive"
+      },
+      "TC-order": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "positive",
+        "gold": "negative"
+      },
+      "TC-reordered": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "negative",
+        "gold": "negative"
+      },
+      "TC-fullwidth": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "a",
+        "gold": "ａ"
+      },
+      "TC-lower_not_casefold": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "ß"
+      },
+      "TC-empty_output": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "b"
+      },
+      "TC-no_match": {
+        "acc": 0.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "涨"
+      },
+      "TC-empty_choice": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "",
+        "gold": ""
+      },
+      "TC-unknown_gold_class": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "orphan",
+        "gold": "a"
+      },
+      "TC-missing_sentinel": {
+        "acc": 1.0,
+        "missing": 1.0,
+        "label": "missing",
+        "gold": "missing"
+      },
+      "TC-synthetic-bond": {
+        "acc": 1.0,
+        "missing": 0.0,
+        "label": "融资",
+        "gold": "融资"
+      },
+      "TC-synthetic-market": {
+        "acc": 0.0,
+        "missing": 0.0,
+        "label": "营运",
+        "gold": "市场"
+      },
+      "QA-exact": {
+        "acc": 1.0,
+        "norm_acc": 1.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-strip": {
+        "acc": 1.0,
+        "norm_acc": 1.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-case": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.0,
+        "final_correct": 0.0
+      },
+      "QA-nfkc": {
+        "acc": 0.0,
+        "norm_acc": 1.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-internal_space": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-empty_prediction": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.0,
+        "final_correct": 0.0
+      },
+      "QA-both_empty": {
+        "acc": 1.0,
+        "norm_acc": 1.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-punctuation": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-chinese_tokens": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.0,
+        "final_correct": 0.0
+      },
+      "QA-counter": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.6666666666666666,
+        "final_correct": 0.0
+      },
+      "QA-threshold_090": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.9,
+        "final_correct": 1.0
+      },
+      "QA-below_threshold": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.8000000000000002,
+        "final_correct": 0.0
+      },
+      "QA-synthetic-expense": {
+        "acc": 1.0,
+        "norm_acc": 1.0,
+        "token_f1": 1.0,
+        "final_correct": 1.0
+      },
+      "QA-synthetic-mixed-currency": {
+        "acc": 0.0,
+        "norm_acc": 0.0,
+        "token_f1": 0.5,
+        "final_correct": 0.0
+      },
+      "TS-same": {
+        "cosine_score": 1.0
+      },
+      "TS-opposite": {
+        "cosine_score": -1.0
+      },
+      "TS-orthogonal": {
+        "cosine_score": 0.0
+      },
+      "TS-fraction": {
+        "cosine_score": 0.6
+      },
+      "TS-empty_gold": {
+        "cosine_score": 0.0
+      },
+      "TS-empty_prediction": {
+        "cosine_score": 0.0
+      },
+      "TS-truncate": {
+        "cosine_score": 0.0
+      },
+      "TS-truncate_before_strip": {
+        "cosine_score": 0.0
+      },
+      "TS-synthetic-inventory": {
+        "cosine_score": 0.8
+      }
+    },
+    "tasks": {
+      "AS": {
+        "metrics": {
+          "acc": 0.46153846153846156,
+          "missing": 0.3076923076923077,
+          "f1": 0.4538461538461539,
+          "macro_f1": 0.42333333333333334,
+          "mcc": 0.44461601150138275
+        },
+        "task_score": 0.44583349005483286
+      },
+      "SA": {
+        "metrics": {
+          "acc": 0.46153846153846156,
+          "missing": 0.3076923076923077,
+          "f1": 0.4487179487179488,
+          "macro_f1": 0.37407407407407406,
+          "mcc": 0.4328963788002904
+        },
+        "task_score": 0.4293067157826937
+      },
+      "TC": {
+        "metrics": {
+          "acc": 0.46153846153846156,
+          "missing": 0.3076923076923077,
+          "f1": 0.441025641025641,
+          "macro_f1": 0.39999999999999997,
+          "mcc": 0.4455819038995039
+        },
+        "task_score": 0.4370365016159016
+      },
+      "QA": {
+        "metrics": {
+          "acc": 0.2857142857142857,
+          "norm_acc": 0.35714285714285715,
+          "token_f1": 0.7047619047619048,
+          "final_correct": 0.5714285714285714
+        },
+        "task_score": 0.5714285714285714
+      },
+      "TS": {
+        "metrics": {
+          "cosine_score": 0.15555555555555556
+        },
+        "task_score": 0.15555555555555556
+      }
+    },
+    "errors": {
+      "missing_choices": {
+        "state": "rejected",
+        "exception": "KeyError"
+      },
+      "gold_out_of_range": {
+        "state": "rejected",
+        "exception": "IndexError"
+      },
+      "negative_gold": {
+        "state": "accepted"
+      },
+      "bool_gold": {
+        "state": "accepted"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+.venv-stage12/
+.pytest_cache/
+.ruff_cache/
+.pytest-tmp*/
+
+# Node
+node_modules/
+
+# Build output
+dist/
+*.log
+*.log.*
+logs/
+
+# 运行期数据（仅保留目录骨架、说明与样例）
+data/**/*
+!data/.gitkeep
+!data/README.md
+!data/datasets/
+!data/datasets/.gitkeep
+!data/datasets/README.md
+!data/datasets/example.jsonl
+
+# 本地临时输出
+*.txt
+!requirements*.txt
+
+# 模型权重（用 uv run python scripts/hf_download.py 预先下载）
+models/*
+!models/README.md
+!models/.gitkeep
+
+# 下载缓存
+.hf-cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 只读参考实现（第三方仓库克隆，不参与本仓库的构建、检查与测试）
+reference/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# 验收只提交脱敏报告，不新增运行数据库或 SQLite 临时文件。
+artifacts/**/*.db
+artifacts/**/*.sqlite
+artifacts/**/*.sqlite3
+artifacts/**/*-wal
+artifacts/**/*-shm
+
+# 项目可重生成临时文件
+/temp/
+
+# OpenCode 本地配置
+/.opencode/
